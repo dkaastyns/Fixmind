@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import compression from 'compression';
 import helmet from 'helmet';
@@ -25,7 +26,7 @@ async function bootstrap() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
+          scriptSrc: ["'self'", "'unsafe-inline'"],
           styleSrc: [
             "'self'",
             "'unsafe-inline'",
@@ -86,6 +87,40 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  // Konfigurasi OpenAPI / Swagger UI Documentation
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('API ASETKITA - Sekretariat DPRD Kota Semarang')
+    .setDescription(
+      'Dokumentasi resmi RESTful API Sistem Manajemen Aset dan Pelaporan Pemeliharaan Fasilitas Gedung di lingkungan Sekretariat DPRD Kota Semarang.',
+    )
+    .setVersion('1.0')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'Authorization',
+        description: 'Masukkan Access Token JWT (Bearer <token>) di sini',
+        in: 'header',
+      },
+      'JWT-auth',
+    )
+    .addTag('Auth', 'Endpoint autentikasi pengguna, manajemen sesi, dan keamanan')
+    .addTag('Users', 'Endpoint pengelolaan akun pegawai dan hak akses administratif')
+    .addTag('Rooms', 'Endpoint pengelolaan master data ruangan gedung rapat dan komisi')
+    .addTag('Assets', 'Endpoint katalog inventaris barang milik daerah dan impor massal Excel')
+    .addTag('Asset Transfers', 'Endpoint pengajuan dan persetujuan mutasi aset antar-ruangan')
+    .addTag('Reports', 'Endpoint tiket pengaduan kerusakan fasilitas dan analisis prioritas AI Gemini')
+    .addTag('Maintenance', 'Endpoint penjadwalan pemeliharaan preventif fasilitas gedung bersama vendor')
+    .addTag('Analytics', 'Endpoint metrik statistik dan ringkasan aktivitas dasbor')
+    .addTag('Health', 'Endpoint pemantau status kesehatan server')
+    .build();
+
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
+  SwaggerModule.setup('api/docs', app, document, {
+    customSiteTitle: 'Dokumentasi API ASETKITA - Sekretariat DPRD Kota Semarang',
+  });
 
   const port = config.get<number>('PORT', 3000);
   await app.listen(port);
