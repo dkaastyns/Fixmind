@@ -1,0 +1,74 @@
+digraph G {
+    rankdir=TB;
+    splines=polyline;
+    compound=true;
+    newrank=true;
+    nodesep=0.35;
+    ranksep=0.4;
+    fontname="Arial";
+
+    node [fontname="Arial", fontsize=22, fontcolor="#000000", color="#334155", penwidth=2.5, style="filled", margin="0.2,0.12"];
+    edge [fontname="Arial", fontsize=20, fontcolor="#000000", color="#334155", penwidth=2, arrowsize=1.1];
+
+    A [label="Mulai", shape=box, style="rounded,filled", fillcolor="#e2e8f0"];
+    Z [label="Selesai", shape=box, style="rounded,filled", fillcolor="#e2e8f0"];
+
+    B [label="Login dengan\nemail dan password", shape=box, fillcolor="#eef2ff"];
+    C [label="Kredensial\nbenar?", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+    D [label="Sudah 5 kali\ngagal?", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+    E [label="Akun terkunci\nselama 15 menit", shape=box, fillcolor="#eef2ff"];
+    G [label="Akun aktif dan\ndisetujui?", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+    H [label="Pesan: akun belum\naktif atau disetujui", shape=box, fillcolor="#eef2ff"];
+    I [label="Terbitkan access JWT dan\nrefresh token (HttpOnly)", shape=box, fillcolor="#eef2ff"];
+    J [label="Peran\npengguna?", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+    L [label="Logout: cabut refresh\ntoken, hapus cookie", shape=box, fillcolor="#eef2ff"];
+
+    subgraph cluster_pegawai {
+        label="Jalur Pegawai (USER)";
+        fontname="Arial"; fontsize=22;
+        style="filled"; fillcolor="#f8fafc"; color="#4f46e5"; penwidth=2.5;
+        P0 [label="Pilih fitur", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+        P1 [label="Lihat katalog\nruangan dan aset", shape=box, fillcolor="#eef2ff", color="#4f46e5"];
+        P2 [label="Ajukan mutasi aset\n(PENDING)", shape=box, fillcolor="#eef2ff", color="#4f46e5"];
+        P3 [label="Laporan kerusakan\n+ rekomendasi AI", shape=box, fillcolor="#eef2ff", color="#4f46e5"];
+        P0 -> P1 -> P2 -> P3 [style=invis];
+        P0 -> P1; P0 -> P2; P0 -> P3;
+    }
+
+    subgraph cluster_admin {
+        label="Jalur Administrator (ADMIN)";
+        fontname="Arial"; fontsize=22;
+        style="filled"; fillcolor="#f8fafc"; color="#047857"; penwidth=2.5;
+        A0 [label="Pilih fitur", shape=diamond, fillcolor="#fef3c7", color="#a16207"];
+        A1 [label="Kelola akun dan\npersetujuan", shape=box, fillcolor="#ecfdf5", color="#047857"];
+        A2 [label="Kelola aset\n(impor Excel)", shape=box, fillcolor="#ecfdf5", color="#047857"];
+        A3 [label="Review mutasi aset", shape=box, fillcolor="#ecfdf5", color="#047857"];
+        A4 [label="Kelola laporan\n(ekspor PDF/Excel)", shape=box, fillcolor="#ecfdf5", color="#047857"];
+        A5 [label="Jadwal pemeliharaan\ndan vendor", shape=box, fillcolor="#ecfdf5", color="#047857"];
+        A0 -> A1 -> A2 -> A3 -> A4 -> A5 [style=invis];
+        A0 -> A1; A0 -> A2; A0 -> A3; A0 -> A4; A0 -> A5;
+    }
+
+    // Login: dua kolom (gagal di kiri, sukses di kanan)
+    A -> B -> C;
+    C -> D [label=" Tidak "];
+    C -> G [label=" Ya "];
+    D -> B [label=" Belum ", constraint=false];
+    D -> E [label=" Ya "];
+    E -> B [label=" 15 menit ", constraint=false];
+    G -> H [label=" Tidak "];
+    G -> I [label=" Ya "];
+    H -> Z;
+    I -> J;
+
+    J -> P0 [label=" USER "];
+    J -> A0 [label=" ADMIN "];
+
+    P3 -> L [ltail=cluster_pegawai];
+    A5 -> L [ltail=cluster_admin];
+    L -> Z;
+
+    {rank=same; D; G;}
+    {rank=same; P0; A0;}
+    {rank=same; E; H;}
+}

@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { DashboardLayout } from '@/components/layout/dashboard-layout'
 import { AdminOnly } from '@/app/admin-only'
 import React, { Suspense } from 'react'
@@ -23,15 +23,18 @@ const TransferRequestsPage = React.lazy(() => import('@/features/asset-transfers
 const ProfilePage = React.lazy(() => import('@/features/profile/pages/profile-page').then(m => ({ default: m.ProfilePage })))
 const MaintenancePage = React.lazy(() => import('@/features/maintenance/pages/maintenance-page').then(m => ({ default: m.MaintenancePage })))
 
-const LazyPage = ({ children }: { children: React.ReactNode }) => (
-  <ErrorBoundary>
-    <Suspense fallback={<PageTransitionSkeleton />}>
-      <PageTransition>
-        {children}
-      </PageTransition>
-    </Suspense>
-  </ErrorBoundary>
-)
+const LazyPage = ({ children }: { children: React.ReactNode }) => {
+  const { pathname } = useLocation()
+  return (
+    <ErrorBoundary key={pathname}>
+      <Suspense fallback={<PageTransitionSkeleton />}>
+        <PageTransition>
+          {children}
+        </PageTransition>
+      </Suspense>
+    </ErrorBoundary>
+  )
+}
 
 export function AppRouter() {
   return (

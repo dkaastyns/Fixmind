@@ -1,0 +1,60 @@
+%%{init: {'theme': 'base', 'flowchart': {'htmlLabels': true, 'curve': 'linear'}, 'themeVariables': {'fontSize': '18px', 'fontFamily': 'Arial', 'primaryColor': '#eef2ff', 'primaryTextColor': '#000000', 'primaryBorderColor': '#334155', 'lineColor': '#334155', 'secondaryColor': '#f8fafc', 'tertiaryColor': '#f1f5f9', 'textColor': '#000000'}}}%%
+flowchart LR
+    A([Mulai]) --> B[Login dengan email dan password]
+    B --> C{Kredensial benar?}
+    C -- Tidak --> D{Sudah 5 kali gagal?}
+    D -- Belum --> B
+    D -- Ya --> E[Akun terkunci selama 15 menit]
+    E -- Setelah 15 menit --> B
+    C -- Ya --> G{Akun aktif dan disetujui?}
+    G -- Tidak --> H[Tampilkan pesan akun belum aktif atau belum disetujui]
+    H --> Z([Selesai])
+    G -- Ya --> I[Terbitkan access JWT dan simpan refresh token dalam cookie HttpOnly]
+    I --> J{Peran pengguna?}
+
+    subgraph Pegawai["Jalur Pegawai · role USER"]
+        direction LR
+        P0{Pilih fitur}
+        P1[Lihat katalog ruangan dan aset]
+        P2[Ajukan mutasi aset · status PENDING]
+        P3[Buat laporan kerusakan · AI memberi rekomendasi prioritas]
+        P0 --> P1
+        P0 --> P2
+        P0 --> P3
+    end
+
+    subgraph Administrator["Jalur Administrator · role ADMIN"]
+        direction LR
+        A0{Pilih fitur}
+        A1[Kelola akun dan persetujuan pengguna]
+        A2[Kelola aset · impor Excel]
+        A3[Review mutasi aset · setujui atau tolak]
+        A4[Kelola laporan · ubah status · ekspor PDF atau Excel]
+        A5[Atur jadwal pemeliharaan dan vendor]
+        A0 --> A1
+        A0 --> A2
+        A0 --> A3
+        A0 --> A4
+        A0 --> A5
+    end
+
+    J -- USER --> P0
+    J -- ADMIN --> A0
+    P1 --> L[Logout · cabut refresh token dan hapus cookie]
+    P2 --> L
+    P3 --> L
+    A1 --> L
+    A2 --> L
+    A3 --> L
+    A4 --> L
+    A5 --> L
+    L --> Z
+
+    classDef startEnd fill:#e2e8f0,stroke:#334155,stroke-width:2px,color:#000;
+    classDef decision fill:#fef3c7,stroke:#a16207,stroke-width:2px,color:#000;
+    classDef employee fill:#eef2ff,stroke:#4f46e5,stroke-width:2px,color:#000;
+    classDef admin fill:#ecfdf5,stroke:#047857,stroke-width:2px,color:#000;
+    class A,Z startEnd;
+    class C,D,G,J,P0,A0 decision;
+    class P1,P2,P3 employee;
+    class A1,A2,A3,A4,A5 admin;

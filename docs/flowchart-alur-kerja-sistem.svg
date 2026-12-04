@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1120" viewBox="0 0 1680 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Flowchart alur kerja aplikasi ASETKITA Semarang</title>
+  <desc id="desc">Diagram landscape proses login, pemeriksaan kredensial dan akun, penerbitan access JWT dan refresh cookie, pemilihan fungsi berdasarkan role USER atau ADMIN, lalu logout.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#334155"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #000; }
+      .title { font-size: 36px; font-weight: 700; }
+      .subtitle { font-size: 22px; fill: #334155; }
+      .lane { font-size: 23px; font-weight: 700; }
+      .node { font-size: 22px; font-weight: 700; }
+      .copy { font-size: 21px; fill: #1e293b; }
+      .label { font-size: 19px; font-weight: 700; fill: #334155; }
+      .line { fill: none; stroke: #334155; stroke-width: 3; marker-end: url(#arrow); }
+      .plain { fill: none; stroke: #334155; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1680" height="1120" fill="#fff"/>
+  <text x="840" y="48" text-anchor="middle" class="title">FLOWCHART ALUR KERJA APLIKASI ASETKITA SEMARANG</text>
+  <text x="840" y="79" text-anchor="middle" class="subtitle">Autentikasi pengguna dan alur fitur aplikasi berdasarkan peran</text>
+
+  <!-- Login and authentication -->
+  <rect x="35" y="105" width="1610" height="305" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="65" y="139" class="lane">1 · LOGIN DAN PEMERIKSAAN AKUN</text>
+  <rect x="70" y="205" width="130" height="66" rx="33" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>
+  <text x="135" y="247" text-anchor="middle" class="node">Mulai</text>
+  <rect x="245" y="190" width="225" height="96" rx="13" fill="#eef2ff" stroke="#334155" stroke-width="2.5"/>
+  <text x="357" y="229" text-anchor="middle" class="node">Login</text><text x="357" y="257" text-anchor="middle" class="copy">Email dan password</text>
+  <polygon points="585,180 690,238 585,296 480,238" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/>
+  <text x="585" y="233" text-anchor="middle" class="node">Kredensial</text><text x="585" y="258" text-anchor="middle" class="copy">benar?</text>
+  <polygon points="805,180 910,238 805,296 700,238" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/>
+  <text x="805" y="233" text-anchor="middle" class="node">Sudah 5 kali</text><text x="805" y="258" text-anchor="middle" class="copy">gagal?</text>
+  <rect x="700" y="323" width="210" height="58" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="805" y="360" text-anchor="middle" class="node">Lockout 15 menit</text>
+  <polygon points="1080,180 1185,238 1080,296 975,238" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/>
+  <text x="1080" y="233" text-anchor="middle" class="node">Akun aktif dan</text><text x="1080" y="258" text-anchor="middle" class="copy">disetujui?</text>
+  <rect x="1210" y="190" width="220" height="96" rx="13" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+  <text x="1320" y="226" text-anchor="middle" class="node">Terbitkan token</text><text x="1320" y="252" text-anchor="middle" class="copy">Access JWT + refresh</text><text x="1320" y="274" text-anchor="middle" class="copy">cookie HttpOnly</text>
+  <polygon points="1550,180 1640,238 1550,296 1460,238" fill="#fef3c7" stroke="#a16207" stroke-width="2.5"/>
+  <text x="1550" y="233" text-anchor="middle" class="node">Cek</text><text x="1550" y="258" text-anchor="middle" class="copy">role</text>
+  <path d="M200 238 H237" class="line"/><path d="M470 238 H472" class="line"/>
+  <path d="M690 238 H692" class="line"/><text x="691" y="221" class="label">Tidak</text>
+  <path d="M805 296 V315" class="line"/><text x="818" y="313" class="label">Ya</text>
+  <path d="M700 352 H357 V294" class="line"/><text x="490" y="344" class="label">Ulangi login setelah 15 menit</text>
+  <path d="M805 180 V165 H357 V182" class="line"/><text x="520" y="157" class="label">Belum · coba login lagi</text>
+  <path d="M585 180 V158 H1080 V172" class="line"/><text x="735" y="151" class="label">Ya</text>
+  <path d="M910 238 H967" class="line"/><text x="924" y="220" class="label">Belum</text>
+  <path d="M1080 296 V315" class="line"/><text x="1092" y="314" class="label">Tidak</text>
+  <rect x="970" y="323" width="220" height="58" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/>
+  <text x="1080" y="360" text-anchor="middle" class="node">Akses ditolak</text>
+  <path d="M1080 381 V389" class="line"/>
+  <rect x="1015" y="394" width="130" height="38" rx="19" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="1080" y="420" text-anchor="middle" class="copy">Selesai</text>
+  <path d="M1185 238 H1202" class="line"/><text x="1188" y="219" class="label">Ya</text>
+  <path d="M1430 238 H1452" class="line"/>
+
+  <!-- Employee lane -->
+  <rect x="35" y="445" width="1610" height="270" rx="18" fill="#eef2ff" stroke="#c7d2fe" stroke-width="2"/>
+  <text x="65" y="480" class="lane" fill="#3730a3">2 · JALUR PEGAWAI (role USER)</text>
+  <polygon points="165,535 245,582 165,629 85,582" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+  <text x="165" y="578" text-anchor="middle" class="node">Pilih</text><text x="165" y="600" text-anchor="middle" class="copy">fitur</text>
+  <rect x="310" y="515" width="1010" height="125" rx="13" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+  <text x="815" y="550" text-anchor="middle" class="node">Pilih dan jalankan fitur pegawai</text>
+  <text x="815" y="580" text-anchor="middle" class="copy">Lihat katalog ruangan/aset · Ajukan mutasi aset (PENDING)</text>
+  <text x="815" y="608" text-anchor="middle" class="copy">Buat laporan kerusakan; AI memberi rekomendasi prioritas dan penanganan</text>
+  <rect x="1380" y="532" width="230" height="92" rx="13" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+  <text x="1495" y="571" text-anchor="middle" class="node">Logout</text><text x="1495" y="599" text-anchor="middle" class="copy">Cabut refresh token</text>
+  <path d="M1550 296 V425 H25 V582 H76" class="line"/><text x="32" y="566" class="label">USER</text>
+  <path d="M245 582 H300" class="line"/>
+  <path d="M1320 577 H1370" class="line"/>
+  <path d="M1495 624 V652" class="line"/>
+  <rect x="1425" y="657" width="140" height="45" rx="22" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="1495" y="686" text-anchor="middle" class="node">Selesai</text>
+
+  <!-- Administrator lane -->
+  <rect x="35" y="750" width="1610" height="320" rx="18" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+  <text x="65" y="785" class="lane" fill="#065f46">3 · JALUR ADMINISTRATOR (role ADMIN)</text>
+  <polygon points="165,850 245,897 165,944 85,897" fill="#fff" stroke="#047857" stroke-width="2.5"/>
+  <text x="165" y="893" text-anchor="middle" class="node">Pilih</text><text x="165" y="915" text-anchor="middle" class="copy">fitur</text>
+  <rect x="320" y="825" width="1000" height="145" rx="13" fill="#fff" stroke="#047857" stroke-width="2.5"/>
+  <text x="820" y="862" text-anchor="middle" class="node">Fungsi administrator</text>
+  <text x="820" y="895" text-anchor="middle" class="copy">Kelola akun dan persetujuan · Kelola aset dan impor Excel · Review mutasi aset</text>
+  <text x="820" y="925" text-anchor="middle" class="copy">Kelola laporan, status dan ekspor PDF/Excel · Atur jadwal pemeliharaan dan vendor</text>
+  <rect x="1380" y="852" width="230" height="92" rx="13" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+  <text x="1495" y="891" text-anchor="middle" class="node">Logout</text><text x="1495" y="919" text-anchor="middle" class="copy">Cabut refresh token</text>
+  <path d="M1640 238 H1660 V805 H165 V842" class="line"/><text x="1605" y="795" class="label">ADMIN</text>
+  <path d="M245 897 H312" class="line"/><path d="M1320 897 H1370" class="line"/>
+  <path d="M1495 944 V982" class="line"/>
+  <rect x="1425" y="987" width="140" height="50" rx="25" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="1495" y="1019" text-anchor="middle" class="node">Selesai</text>
+  <text x="840" y="1100" text-anchor="middle" class="subtitle">Pegawai pada aplikasi memiliki role backend USER; administrator memiliki role ADMIN. Logout mencabut refresh token dan menghapus cookie HttpOnly.</text>
+</svg>

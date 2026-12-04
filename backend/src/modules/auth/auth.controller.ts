@@ -19,6 +19,13 @@ import {
   Delete,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
@@ -38,6 +45,7 @@ import { Throttle } from '@nestjs/throttler';
 
 const REFRESH_COOKIE = 'asetkita_semarang_refresh';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
   constructor(
@@ -52,6 +60,9 @@ export class AuthController {
   @Public()
   @Post('register')
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Pendaftaran akun pengguna baru' })
+  @ApiResponse({ status: 201, description: 'Pendaftaran berhasil, menunggu persetujuan Administrator' })
+  @ApiResponse({ status: 400, description: 'Format data masukan tidak valid' })
   async register(@Body() dto: RegisterDto) {
     const user = await this.authService.register(dto);
 
@@ -68,6 +79,12 @@ export class AuthController {
   @Public()
   @Post('login')
   @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Autentikasi login pengguna dengan email dan kata sandi' })
+  @ApiBody({ type: LoginDto })
+  @ApiResponse({ status: 200, description: 'Login berhasil, Access Token dan cookie Refresh Token diterbitkan' })
+  @ApiResponse({ status: 400, description: 'Format masukan email atau kata sandi tidak sesuai ValidationPipe' })
+  @ApiResponse({ status: 401, description: 'Kredensial email atau kata sandi tidak valid' })
+  @ApiResponse({ status: 403, description: 'Akun terkunci sementara akibat kegagalan login berulang' })
   async login(
     @Body() dto: LoginDto,
     @Req() req: Request,
@@ -120,8 +137,10 @@ export class AuthController {
     };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Post('logout')
   @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Keluar dari sesi dan mencabut Refresh Token' })
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     const token = req.cookies?.[REFRESH_COOKIE];
     if (token) {
@@ -132,7 +151,9 @@ export class AuthController {
     return { message: 'Logged out', data: { loggedOut: true } };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Get('me')
+  @ApiOperation({ summary: 'Mengambil profil pengguna yang sedang login' })
   async me(@CurrentUser() user: AuthUser) {
     const row = await this.usersRepository.findById(user.id);
     if (!row) {
@@ -145,7 +166,9 @@ export class AuthController {
     };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Patch('profile')
+  @ApiOperation({ summary: 'Memperbarui nama dan nomor telepon profil' })
   async updateProfile(
     @CurrentUser() user: AuthUser,
     @Body() dto: UpdateProfileDto,
@@ -160,6 +183,7 @@ export class AuthController {
     };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Post('profile/avatar')
   @UseInterceptors(FileInterceptor('file'))
   async uploadAvatar(
@@ -191,6 +215,7 @@ export class AuthController {
     };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Delete('profile/avatar')
   async deleteAvatar(@CurrentUser() user: AuthUser) {
     const updated = await this.usersService.update(user.id, {
@@ -202,6 +227,7 @@ export class AuthController {
     };
   }
 
+  @ApiBearerAuth('JWT-auth')
   @Post('change-password')
   @HttpCode(HttpStatus.OK)
   async changePassword(
