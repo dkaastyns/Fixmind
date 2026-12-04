@@ -2,6 +2,8 @@
 
 Dokumen ini menjelaskan strategi, arsitektur, dan pola pengujian yang digunakan dalam proyek ASETKITA Semarang baik untuk Backend maupun Frontend.
 
+Untuk mencoba endpoint API secara manual melalui antarmuka Swagger, ikuti [Panduan Testing API dengan Swagger](TESTING-SWAGGER.md).
+
 ---
 
 ## Backend Testing
